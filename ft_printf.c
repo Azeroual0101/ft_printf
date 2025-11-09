@@ -1,25 +1,49 @@
 #include "ft_printf.h"
 
-int ft_format(va_list list, char specifier)
+int ft_format(va_list args, char specifier)
 {
-    int count;
+    int count = 0;
 
-    count = 0;
-    if(specifier == 'd' || specifier == 'i')
-        count = ft_putnbr(va_arg(list, int));
+    if (specifier == 'd' || specifier == 'i')
+        count += ft_putnbr(va_arg(args, int));
     else if (specifier == 'c')
-        count = ft_putchar(va_arg(list, int));
-    else if (specifier == 'u')
-        count = ft_putunsignedint(va_arg(list,unsigned int));
+        count += ft_putchar(va_arg(args, int));  
     else if (specifier == 's')
-        count = ft_putstr(va_arg(list,char *));
+        count += ft_putstr(va_arg(args, char *));
+    else if (specifier == 'u')
+        count += ft_putunsignedint(va_arg(args, unsigned int));
     else if (specifier == 'x' || specifier == 'X')
-            count = ft_puthex(va_arg(list, unsigned int),specifier);
+        count += ft_puthex(va_arg(args, unsigned int), specifier);
     else if (specifier == 'p')
-            count = ft_putptr(va_arg(list, unsigned long));
-	else if (specifier == '%')
-		count += ft_putchar('%');
-	else
-		count += ft_putchar(specifier);
-	return (count);
+        count += ft_putptr(va_arg(args, unsigned long));
+    else if (specifier == '%')
+        count += ft_putchar('%');
+    else
+        count += ft_putchar(specifier);
+
+    return (count);
+}
+
+int ft_printf(const char *format, ...)
+{
+    int i = 0;
+    int count = 0;
+    va_list args;
+
+    if (!format)
+        return -1;
+    va_start(args, format);
+    while (format[i])
+    {
+        if (format[i] == '%' && format[i + 1])
+        {
+            i++;
+            count += ft_format(args, format[i]);
+        }
+        else
+            count += ft_putchar(format[i]);
+        i++;
+    }
+    va_end(args);
+    return count;
 }

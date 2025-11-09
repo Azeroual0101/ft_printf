@@ -6,7 +6,7 @@ int ft_putstr(char *str)
 
     count = 0;
     if (!str)
-        return ;
+        return (ft_putstr("(null)"));
     while (*str)
     {
         ft_putchar(*str);

@@ -7,22 +7,16 @@ int ft_putnbr(int number)
 
     count = 0;
     if (number == -2147483648)
-    {
-        write(1, "-2147483648", 11);
-        return (11);
-    }
+        return (write(1, "-2147483648", 11));
     if (number < 0)
     {
-        write(1, "-", 1);
+        count += ft_putchar('-');
         number = -number;
-        count++;
     }
     if (number >= 10)
         count += ft_putnbr(number / 10);
-
     c = number % 10 + '0';
-    write(1, &c, 1);
-    count++;
-
+    count += ft_putchar(c);
     return (count);
 }
+
