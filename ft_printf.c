@@ -24,6 +24,12 @@ int ft_format(va_list args, char specifier)
     return (count);
 }
 
+int is_valid_specifier(char c)
+{
+    return (c == 'c' || c == 's' || c == 'p' || c == 'd' ||
+            c == 'i' || c == 'u' || c == 'x' || c == 'X' );
+}
+
 int ft_printf(const char *format, ...)
 {
     int i = 0;
@@ -31,19 +37,26 @@ int ft_printf(const char *format, ...)
     va_list args;
 
     if (!format)
-        return -1;
+        return (-1);
     va_start(args, format);
+    if (write(1,"",1) == -1)
+        return(-1);
     while (format[i])
     {
         if (format[i] == '%' && format[i + 1])
         {
             i++;
-            count += ft_format(args, format[i]);
+            if (is_valid_specifier(format[i]))
+                count += ft_format(args, format[i]);
+            else
+                count += ft_putchar(format[i]); // affiche le caractère invalide
         }
         else
+        {
             count += ft_putchar(format[i]);
+        }
         i++;
     }
     va_end(args);
-    return count;
+    return (count);
 }

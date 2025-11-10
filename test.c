@@ -1,65 +1,66 @@
+#include <stdio.h>
 #include "ft_printf.h"
-#include <stdio.h>  // pour printf original
 
-int	main(void)
+int main(void)
 {
-	int count1;
-	int count2;
+    int ret_ft;
+    int ret_std;
 
-	char c = 'A';
-	char *str = "Hello Azer!";
-	int num = -12345;
-	unsigned int unum = 4294967295; // UINT_MAX
-	void *ptr = str;
+    printf("====== TESTS ft_printf vs printf ======\n\n");
 
-	printf("============== TEST FT_PRINTF VS PRINTF ==============\n\n");
+    // 1️⃣ Test de caractères
+    ret_ft = ft_printf("FT : Char test: %c %c %c\n", 'A', 'Z', '!');
+    ret_std = printf("STD: Char test: %c %c %c\n", 'A', 'Z', '!');
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// %c
-	count1 = ft_printf("ft_printf: char = [%c]\n", c);
-	count2 = printf("printf   : char = [%c]\n\n", c);
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 2️⃣ Test de chaînes
+    ret_ft = ft_printf("FT : String test: %s %s\n", "Hello", "World");
+    ret_std = printf("STD: String test: %s %s\n", "Hello", "World");
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// %s
-	count1 = ft_printf("ft_printf: string = [%s]\n", str);
-	count2 = printf("printf   : string = [%s]\n\n", str);
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 3️⃣ Test de pointeur
+    void *ptr = &ret_ft;
+    ret_ft = ft_printf("FT : Pointer test: %p\n", ptr);
+    ret_std = printf("STD: Pointer test: %p\n", ptr);
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// %d et %i
-	count1 = ft_printf("ft_printf: int = [%d] | [%i]\n", num, num);
-	count2 = printf("printf   : int = [%d] | [%i]\n\n", num, num);
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 4️⃣ Test d'entiers signés
+    ret_ft = ft_printf("FT : Signed int test: %d %i\n", 42, -42);
+    ret_std = printf("STD: Signed int test: %d %i\n", 42, -42);
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// %u
-	count1 = ft_printf("ft_printf: unsigned = [%u]\n", unum);
-	count2 = printf("printf   : unsigned = [%u]\n\n", unum);
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 5️⃣ Test d'entiers non signés
+    ret_ft = ft_printf("FT : Unsigned test: %u %u\n", 0, 4294967295U);
+    ret_std = printf("STD: Unsigned test: %u %u\n", 0, 4294967295U);
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// %x et %X
-	count1 = ft_printf("ft_printf: hex lower = [%x] | hex upper = [%X]\n", 3735928559u, 3735928559u);
-	count2 = printf("printf   : hex lower = [%x] | hex upper = [%X]\n\n", 3735928559u, 3735928559u);
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 6️⃣ Test d'hexadécimal minuscule
+    ret_ft = ft_printf("FT : Hex lower test: %x %x\n", 255, 4096);
+    ret_std = printf("STD: Hex lower test: %x %x\n", 255, 4096);
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// %p
-	count1 = ft_printf("ft_printf: pointer = [%p]\n", ptr);
-	count2 = printf("printf   : pointer = [%p]\n\n", ptr);
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 7️⃣ Test d'hexadécimal majuscule
+    ret_ft = ft_printf("FT : Hex upper test: %X %X\n", 255, 4096);
+    ret_std = printf("STD: Hex upper test: %X %X\n", 255, 4096);
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// %%
-	count1 = ft_printf("ft_printf: percent = [%%]\n");
-	count2 = printf("printf   : percent = [%%]\n\n");
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 8️⃣ Test du symbole %
+    ret_ft = ft_printf("FT : Percent test: %% %% %%\n");
+    ret_std = printf("STD: Percent test: %% %% %%\n");
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// cas NULL
-	char *null_str = NULL;
-	count1 = ft_printf("ft_printf: NULL string = [%s]\n", null_str);
-	count2 = printf("printf   : NULL string = [%s]\n\n", null_str);
-	printf("count -> ft_printf = %d | printf = %d\n\n", count1, count2);
+    // 9️⃣ Test avec des valeurs NULL
+    ret_ft = ft_printf("FT : NULL string: %s\n", (char *)NULL);
+    ret_std = printf("STD: NULL string: %s\n", (char *)NULL);
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	// test retour NULL format
-	printf("ft_printf(NULL): ");
-	count1 = ft_printf(NULL);
-	printf("\nreturn value = %d (expected -1)\n\n", count1);
+    // 🔟 Test combiné
+    ret_ft = ft_printf("FT : Combo: %c %s %p %d %u %x %X %%\n", 
+                        'A', "test", ptr, -123, 123U, 48879, 48879);
+    ret_std = printf("STD: Combo: %c %s %p %d %u %x %X %%\n", 
+                        'A', "test", ptr, -123, 123U, 48879, 48879);
+    printf("Return ft_printf = %d | printf = %d\n\n", ret_ft, ret_std);
 
-	printf("============== FIN DES TESTS ✅ ==============\n");
-	return (0);
+    printf("====== END OF TESTS ======\n");
+    return 0;
 }
