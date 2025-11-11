@@ -6,7 +6,7 @@
 /*   By: abdazero <abdazero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 21:15:24 by abdazero          #+#    #+#             */
-/*   Updated: 2025/11/10 21:15:45 by abdazero         ###   ########.fr       */
+/*   Updated: 2025/11/11 21:25:27 by abdazero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,15 @@
 
 int	ft_putstr(char *str)
 {
-	int	count;
+	int	i;
 
-	count = 0;
+	i = 0;
 	if (!str)
 		return (ft_putstr("(null)"));
-	while (*str)
+	while (str[i])
 	{
-		ft_putchar(*str);
-		str++;
-		count++;
+		ft_putchar(str[i]);
+		i++;
 	}
-	return (count);
+	return (i);
 }

@@ -6,7 +6,7 @@
 /*   By: abdazero <abdazero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 20:45:02 by abdazero          #+#    #+#             */
-/*   Updated: 2025/11/10 20:47:11 by abdazero         ###   ########.fr       */
+/*   Updated: 2025/11/11 21:20:44 by abdazero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	ft_printf(const char *format, ...)
 	if (!format)
 		return (-1);
 	va_start(args, format);
-	if (write(1, "", 1) == -1)
+	if (write(1, "", 0) == -1)
 		return (-1);
 	while (format[i])
 	{

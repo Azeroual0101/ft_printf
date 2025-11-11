@@ -10,6 +10,7 @@ SRC = ft_printf.c \
       ft_putunsignedint.c
 
 OBJ = $(SRC:.c=.o)
+HEADER = ft_printf.h
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
@@ -21,7 +22,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(AR) $(NAME) $(OBJ)
 
-%.o: %.c ft_printf.h
+%.o: %.c $(HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
